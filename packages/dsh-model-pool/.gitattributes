@@ -1,0 +1,2 @@
+# Preserve upstream artifact bytes so providers.lock.json hashes work on every platform.
+providers/** -text
