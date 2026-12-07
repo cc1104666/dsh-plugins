@@ -1,0 +1,18 @@
+- insert:
+    - id: dsh-connect-workbuddy
+      name: dsh-model-pool/workbuddy
+    - id: dsh-connect-trae
+      name: dsh-model-pool/trae
+    - id: notrack
+      name: dsh-model-pool/notrack
+      config:
+        siteBase: 'https://notrack.ai'
+        apiPath: '/api/dispatch'
+    - id: lightvela
+      name: dsh-model-pool/lightvela
+      config:
+        apiBase: 'https://api.lightvela.com'
+        siteBase: 'https://lightvela.com'
+        loginUrl: 'https://lightvela.com/auth/sign-in'
+    - id: dsh-model-pool
+      name: dsh-model-pool

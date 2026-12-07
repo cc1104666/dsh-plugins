@@ -1,10 +1,10 @@
 # dsh-plugins
 
-Four [DSH](https://github.com/deepseek-ai) (DeepSeek Harness) plugins that put third-party chat
+Five [DSH](https://github.com/deepseek-ai) (DeepSeek Harness) plugins that put third-party chat
 services into the model picker. Each subpackage under `packages/` is independently installable and
 declares its own `dsh.bundle` manifest.
 
-四个把第三方对话服务接进 DSH 模型选择器的插件。`packages/` 下每个子包都可独立安装，各自声明
+五个把第三方对话服务接进 DSH 模型选择器的插件。`packages/` 下每个子包都可独立安装，各自声明
 `dsh.bundle`。
 
 | Package | What it connects | Needs an API key |
@@ -13,6 +13,7 @@ declares its own `dsh.bundle` manifest.
 | [`dsh-grok3ai`](packages/dsh-grok3ai) | the public Hugging Face Spaces that grok3ai.org embeds | no |
 | [`dsh-lightvela`](packages/dsh-lightvela) | LightVela (lightvela.com) | your plan's own key, read from your instance |
 | [`dsh-ima`](packages/dsh-ima) | ima.qq.com (Tencent IMA), via WeChat QR sign-in | no |
+| [`dsh-model-pool`](packages/dsh-model-pool) | WorkBuddy, Trae, NoTrack and LightVela in one package, with configurable model pools and cross-platform failover | local gateway key is generated automatically; platform login as applicable |
 
 ## Install / 安装
 
@@ -21,12 +22,15 @@ dsh plugin add dsh-grok-online
 dsh plugin add dsh-grok3ai
 dsh plugin add dsh-lightvela
 dsh plugin add dsh-ima
+
+dsh plugin add "github:cc1104666/dsh-plugins#path:/packages/dsh-model-pool"
 ```
 
-Each package ships a `cordis.patch.yml` and registers a settings panel; nothing outside the DSH
-profile is written except the plugin's own data directory.
+Each package ships a `cordis.patch.yml` and registers a settings panel. The model pool embeds four
+platform adapters and reuses their DSH account data; do not enable duplicate standalone adapters.
 
-每个子包都自带 `cordis.patch.yml` 和一块设置面板；除插件自己的数据目录外不写任何位置。
+每个子包都自带 `cordis.patch.yml` 和设置面板。统一模型池内置四个平台适配器，沿用它们的 DSH
+账号数据；请勿同时启用对应的独立插件，以免端口和路由冲突。
 
 ## What these plugins are not / 它们不是什么
 

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DSH 统一模型池</title>
+<style>
+:root{font-family:system-ui,"Microsoft YaHei",sans-serif;color:#17212e;background:#f4f6f9;font-size:14px}*{box-sizing:border-box}body{margin:0}main{max-width:1200px;margin:auto;padding:32px 24px}h1{font-size:26px;margin:0 0 8px}h2{font-size:18px;margin:0}p{line-height:1.7;color:#58677a}.card{background:white;border:1px solid #dce2ea;border-radius:12px;padding:22px;margin:20px 0}.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bar.spread{justify-content:space-between}button,input,select{font:inherit;border:1px solid #cbd4df;border-radius:6px;padding:8px 10px}input,select{background:white;color:inherit}button{background:white;color:#17212e;cursor:pointer}button.primary{background:#165dce;color:white;border-color:#165dce}button.danger{color:#ac2430}button:disabled{opacity:.5;cursor:wait}label{display:flex;align-items:center;gap:7px}input[type=checkbox]{accent-color:#165dce}input.wide{width:100%}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 8px;border-bottom:1px solid #edf0f4;vertical-align:middle}th{font-weight:500;color:#637188}.tag{font-size:12px;background:#eef3fa;border-radius:4px;padding:3px 7px}.muted{color:#6f7c8c;font-size:12px}code{font-size:13px}.member{display:grid;grid-template-columns:30px minmax(140px,1fr) minmax(180px,2fr) auto;align-items:center;gap:10px;margin:12px 0}.pool{border:1px solid #dce2ea;border-radius:8px;padding:18px;margin-top:16px}.pool-title{flex:1;max-width:420px;font-weight:600}.health{padding:10px;background:#fff5ed;margin:8px 0;border-radius:6px}.hidden{display:none!important}#status{white-space:pre-wrap;padding:12px 16px;border-radius:8px;background:#eaf1fc;margin-top:18px}#login{max-width:550px;margin:60px auto}.key{word-break:break-all}a{color:#165dce}@media(max-width:700px){main{padding:20px 12px}.card{padding:16px}.member{grid-template-columns:24px 1fr}.member select,.member input{width:100%}.scroll{overflow:auto}td input{min-width:150px}}
+</style></head><body><main>
+<div class="bar spread"><div><h1>统一模型池</h1><p>一个出口，按你选择的平台和模型依次调用。</p></div><button id="logout">退出管理</button></div>
+<section class="card" id="login"><h2>管理登录</h2><p>输入本机生成的管理密钥。管理密钥用于配置模型池，与调用 API 的密钥分开。</p><input class="wide" type="password" id="admin-key" placeholder="管理密钥" autocomplete="off"><p><button class="primary" id="connect">进入管理</button></p></section>
+<div id="app" class="hidden">
+<section class="card"><div class="bar spread"><h2>连接信息</h2><button id="copy">复制 API Key</button></div><p>协议：OpenAI Chat Completions<br>Windows：<code id="url"></code><br>WSL / Docker：<code>http://Windows 的 WSL 网关:44110/v1</code></p><details><summary>显示统一出口 API Key</summary><p class="key" id="api-key"></p></details><p class="muted">DSH 必须保持运行。WSL 的固定端口转发由安装脚本配置；网关变化后需重新配置。其他平台填写池 ID 作为模型 ID。</p></section>
+<section class="card"><div class="bar spread"><h2>平台</h2><div class="bar"><button id="refresh">刷新模型目录</button><button id="add-source">添加平台</button></div></div><p class="muted">预设平台复用已有插件的登录和账号池。新增平台填 OpenAI 兼容 Base URL；无鉴权端点可留空 Key。停用平台后，它在所有模型池中都不参与调用。</p><div class="scroll"><table><thead><tr><th>启用</th><th>平台名称</th><th>Base URL</th><th>目录</th><th></th></tr></thead><tbody id="sources"></tbody></table></div></section>
+<section class="card"><div class="bar spread"><h2>模型池</h2><div class="bar"><button id="import">导入目录中的模型</button><button id="add-pool">新建模型池</button></div></div><p class="muted">每个池向外提供一个模型 ID。成员从上到下依次尝试；平台内部先尝试自己的账号池。只把你确认等价的模型放在同一池，auto 和 NoTrack 不会自动映射成 DeepSeek。取消勾选可停用单个成员。</p><div id="pools"></div></section>
+<section class="card"><div class="bar spread"><h2>运行状态</h2><button id="reset">清除冷却状态</button></div><p class="muted">额度、凭据或模型不可用：冷却 10 分钟；临时限流或连接错误：冷却 30 秒。已输出文字、思考或工具调用后若中断，将报告错误，不会拼接其他平台的回复。</p><div id="health"></div></section>
+<div class="bar"><button class="primary" id="save">保存配置</button><button id="reload">重新加载已保存配置</button><span class="muted">修改后保存生效。刷新目录不会自动改变已保存的池。</span></div>
+</div><div id="status" role="status" class="hidden"></div>
+<script>
+const $=id=>document.getElementById(id);
+let state=null,catalog=[],catalogRequest=0,catalogLoading=false,adminKey=sessionStorage.getItem('dsh-pool-admin')||'';
+const initial=new URLSearchParams(location.hash.slice(1)).get('admin');
+if(initial){adminKey=initial;history.replaceState(null,'',location.pathname)}
+function node(tag,text,attrs={}){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;for(const [k,v]of Object.entries(attrs)){if(k==='class')e.className=v;else e[k]=v}return e}
+function status(text){$('status').textContent=text;$('status').classList.remove('hidden')}
+async function api(path,body){const response=await fetch('/admin/'+path,{method:body===undefined?'GET':'POST',headers:{authorization:'Bearer '+adminKey,'content-type':'application/json'},...(body===undefined?{}:{body:JSON.stringify(body)})});const data=await response.json();if(!response.ok)throw new Error(data.error?.message||'请求失败');return data}
+function action(button,fn){button.onclick=async()=>{button.disabled=true;try{await fn()}catch(e){status(e.message)}finally{button.disabled=false}}}
+function toggle(checked,change){const e=node('input',undefined,{type:'checkbox',checked});e.onchange=()=>change(e.checked);return e}
+function field(value,change,attrs={}){const e=node('input',undefined,{value,...attrs});e.oninput=()=>change(e.value);return e}
+function button(text,fn){const b=node('button',text);b.type='button';b.onclick=fn;return b}
+function renderSources(){const body=$('sources');body.replaceChildren();for(const source of state.sources){const tr=node('tr');const cells=Array.from({length:5},()=>node('td'));cells[0].append(toggle(source.enabled,v=>source.enabled=v));cells[1].append(field(source.name,v=>{source.name=v}));cells[2].append(field(source.baseUrl,v=>source.baseUrl=v));const found=catalog.find(x=>x.source===source.id);cells[3].append(node('span',found?(found.ok?found.models.length+' 个模型':found.error):'未刷新',{class:'muted'}));if(source.auth==='custom'){const key=field('',v=>source.apiKey=v,{type:'password',placeholder:source.keyConfigured?'留空保持已存 Key':'API Key（可选）'});cells[2].append(key)}cells[4].append(button('移除',()=>{if(!confirm('移除此平台及其全部池成员？'))return;state.sources=state.sources.filter(x=>x.id!==source.id);for(const pool of state.pools)pool.members=pool.members.filter(m=>m.source!==source.id);render()}));tr.append(...cells);body.append(tr)}}
+function renderPools(){
+ const target=$('pools');target.replaceChildren();
+ if(!state.pools.length)target.append(node('p','没有模型池。获取目录后可导入或手动新建。'));
+ state.pools.forEach((pool,poolIndex)=>{
+  const box=node('div',undefined,{class:'pool'}),title=node('div',undefined,{class:'bar'});
+  title.append(toggle(pool.enabled,v=>pool.enabled=v),field(pool.id,v=>pool.id=v,{class:'pool-title',placeholder:'对外模型 ID'}),button('移除池',()=>{if(confirm('移除此模型池？')){state.pools.splice(poolIndex,1);renderPools()}}));box.append(title);
+  pool.members.forEach((member,index)=>{
+   const row=node('div',undefined,{class:'member'}),platform=node('select',undefined,{'ariaLabel':'平台'});
+   for(const source of state.sources)platform.append(node('option',source.name,{value:source.id,selected:source.id===member.source}));
+   platform.onchange=()=>{member.source=platform.value;member.model=(catalog.find(c=>c.source===member.source)?.models||[]).includes(pool.id)?pool.id:'';renderPools()};
+   const found=catalog.find(c=>c.source===member.source),ids=[...new Set(found?.models||[])];
+   const model=node('select',undefined,{'ariaLabel':'平台模型'});
+   model.append(node('option',catalogLoading?'正在获取模型…':found?.ok?'请选择模型':'目录不可用，可手动输入',{value:''}));
+   if(member.model&&!ids.includes(member.model))model.append(node('option',member.model+'（已配置，目录未列出）',{value:member.model}));
+   for(const id of ids)model.append(node('option',id,{value:id}));
+   model.append(node('option','手动输入模型 ID…'));
+   model.value=member.model;
+   model.onchange=()=>{if(model.selectedIndex===model.options.length-1){const id=prompt('此平台模型 ID',member.model);if(id!==null&&id.trim())member.model=id.trim();renderPools()}else member.model=model.value};
+   const ops=node('div',undefined,{class:'bar'});
+   ops.append(button('↑',()=>{if(index){[pool.members[index-1],pool.members[index]]=[member,pool.members[index-1]];renderPools()}}),button('↓',()=>{if(index<pool.members.length-1){[pool.members[index+1],pool.members[index]]=[member,pool.members[index+1]];renderPools()}}),button('移除',()=>{pool.members.splice(index,1);renderPools()}));
+   row.append(toggle(member.enabled,v=>member.enabled=v),platform,model,ops);box.append(row);
+  });
+  box.append(button('添加平台模型',()=>{if(!state.sources.length){status('请先添加平台');return}const source=state.sources[0].id;pool.members.push({source,model:(catalog.find(c=>c.source===source)?.models||[]).includes(pool.id)?pool.id:'',enabled:true});renderPools()}));target.append(box);
+ });
+}
+function render(){renderSources();renderPools();$('url').textContent=state.baseUrl;$('api-key').textContent=state.apiKey;const target=$('health');target.replaceChildren();const entries=state.health.filter(h=>h.retryAt>Date.now());if(!entries.length)target.append(node('p','没有处于冷却的成员。'));for(const h of entries)target.append(node('div',`${h.source} / ${h.model}：${h.message}（${new Date(h.retryAt).toLocaleTimeString()} 后重试）`,{class:'health'}))}
+async function refreshCatalog(){
+ const request=++catalogRequest;catalogLoading=true;$('refresh').disabled=true;$('refresh').textContent='正在获取模型…';renderSources();renderPools();
+ try{const result=await api('catalog');if(request!==catalogRequest)return;catalog=result.platforms;const failed=catalog.filter(c=>!c.ok).length;status(failed?'模型目录已获取；'+failed+' 个平台暂不可用，可启动对应插件后重试':'模型目录已自动获取，可从下拉框选择模型')}
+ catch(e){if(request===catalogRequest)status('模型目录获取失败：'+e.message+'。可点击刷新重试')}
+ finally{if(request===catalogRequest){catalogLoading=false;$('refresh').disabled=false;$('refresh').textContent='刷新模型目录';renderSources();renderPools()}}
+}
+async function load(){state=await api('state');catalog=[];sessionStorage.setItem('dsh-pool-admin',adminKey);$('login').classList.add('hidden');$('app').classList.remove('hidden');render();void refreshCatalog()}
+action($('connect'),async()=>{adminKey=$('admin-key').value;await load();status('已连接')});
+$('logout').onclick=()=>{sessionStorage.removeItem('dsh-pool-admin');location.reload()};
+action($('reload'),async()=>{if(confirm('丢弃未保存修改并重新加载？')){await load();status('已加载保存配置')}});
+action($('refresh'),refreshCatalog);
+action($('save'),async()=>{state=await api('config',{revision:state.revision,sources:state.sources,pools:state.pools});render();status('配置已保存，正在更新目录');void refreshCatalog()});
+action($('reset'),async()=>{await api('reset');state.health=[];render();status('已清除冷却，下一次调用会重新尝试')});
+$('add-source').onclick=()=>{const id=prompt('平台 ID（小写英文、数字、横线）');if(!id)return;state.sources.push({id,name:id,baseUrl:'http://127.0.0.1:8000/v1',auth:'custom',apiKey:'',enabled:true});render()};
+$('add-pool').onclick=()=>{const id=prompt('对外模型池 ID');if(!id)return;state.pools.push({id,enabled:true,members:[]});renderPools()};
+$('import').onclick=()=>{if(!catalog.length){status('请先刷新模型目录');return}for(const c of catalog.filter(c=>c.ok)){for(const model of c.models){let pool=state.pools.find(p=>p.id===model);if(!pool){pool={id:model,enabled:true,members:[]};state.pools.push(pool)}if(!pool.members.some(m=>m.source===c.source&&m.model===model))pool.members.push({source:c.source,model,enabled:true})}}renderPools();status('已按完全相同模型 ID 合并到编辑区，请审阅并保存')};
+action($('copy'),async()=>{await navigator.clipboard.writeText(state.apiKey);status('已复制调用密钥')});
+if(adminKey)load().catch(e=>status(e.message));
+</script></main></body></html>

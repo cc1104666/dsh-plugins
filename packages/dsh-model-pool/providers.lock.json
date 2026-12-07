@@ -1,0 +1,202 @@
+[
+  {
+    "name": "dsh-connect-workbuddy",
+    "version": "5.31.0",
+    "license": "MIT",
+    "files": [
+      {
+        "path": "providers/dsh-connect-workbuddy/LICENSE",
+        "sha256": "8664487c9d35a29305726e57264eddc5287bb1254a2153d0a91cfec7c5ff27cb"
+      },
+      {
+        "path": "providers/dsh-connect-workbuddy/THIRD_PARTY_NOTICES.md",
+        "sha256": "a9c1a41a391a15bbafdef1390defacc9551215b4069fab837c339d04ccedfe5d"
+      },
+      {
+        "path": "providers/dsh-connect-workbuddy/icons/dsh-connect-workbuddy-128.png",
+        "sha256": "0bca7f003f3f091ae0b08032cd300a8709e1e5d09c60b8e7b938cdca190e964e"
+      },
+      {
+        "path": "providers/dsh-connect-workbuddy/icons/dsh-connect-workbuddy-64.png",
+        "sha256": "9e1e88aaaa3a8bdf599d6fe6075df9ef72fc1f4e437cab131f55e15ad89a592c"
+      },
+      {
+        "path": "providers/dsh-connect-workbuddy/lib/bin.d.ts",
+        "sha256": "65e244980e5eed0372fb1d15d9292d52df88c5d650c24f2641d470dad044218a"
+      },
+      {
+        "path": "providers/dsh-connect-workbuddy/lib/bin.js",
+        "sha256": "74e75d4d2827280940abc141ea61e210a21feabccdb6a600edfe115575222521"
+      },
+      {
+        "path": "providers/dsh-connect-workbuddy/lib/client.js",
+        "sha256": "e6c0f6140ad26cc1123be37b61d762704fc586401d16584391ff2692e45c9c04"
+      },
+      {
+        "path": "providers/dsh-connect-workbuddy/lib/host-heartbeat-AVovVGqY.js",
+        "sha256": "eb2cad9d383a2d8672216f7f3b98d623a398f5ff94712500e6aa5f1c06744b64"
+      },
+      {
+        "path": "providers/dsh-connect-workbuddy/lib/index.d.ts",
+        "sha256": "35c019fa9f30195e37f7abc7dbe1f91d85d0bc760ba70fb3e94020f75e4156ed"
+      },
+      {
+        "path": "providers/dsh-connect-workbuddy/lib/index.js",
+        "sha256": "6da34e9ae54bec3bc8d7acf35de3f8d5ca8fc89404f5aea931ae200963996503"
+      },
+      {
+        "path": "providers/dsh-connect-workbuddy/lib/index.sentinel.js",
+        "sha256": "067d5a07cf0e60b87b4604246aa80f1965d26f49ef1e9cd6d749ec380b95fcd1"
+      },
+      {
+        "path": "providers/dsh-connect-workbuddy/lib/sentinel-bridge.mjs",
+        "sha256": "f3745d6018074ea8bead97aa17fcb58eca25de6518740bf7f78bb6abdacbd1ea"
+      },
+      {
+        "path": "providers/dsh-connect-workbuddy/locale/en.json",
+        "sha256": "eef50db2b84f1ed666b86c83e1d524ae77ae1d55dd71eca46ca40e6497b10ae3"
+      },
+      {
+        "path": "providers/dsh-connect-workbuddy/locale/zh.json",
+        "sha256": "f8939847118ff4c20484a610bb98604836353ece083d5a0cb49f53e0b75564d4"
+      },
+      {
+        "path": "providers/dsh-connect-workbuddy/native/turing-sdk/README.md",
+        "sha256": "d11f2150ebc1f068f1b09a1d5eb5424bdac1cf09aa6460292c6e79b85bb1947b"
+      },
+      {
+        "path": "providers/dsh-connect-workbuddy/native/turing-sdk/worker.cjs",
+        "sha256": "e4d2b08b935dea2f8da797cde681f3f24e36dac8ad9397ed7820d9767aa2f8d1"
+      },
+      {
+        "path": "providers/dsh-connect-workbuddy/package.json",
+        "sha256": "0fcb7bc912bf317499eedc84133af53cf9ff1dbf1d5a7119e4ed6905e360aac3"
+      }
+    ]
+  },
+  {
+    "name": "dsh-connect-trae",
+    "version": "4.18.7",
+    "license": "MIT",
+    "files": [
+      {
+        "path": "providers/dsh-connect-trae/LICENSE",
+        "sha256": "8664487c9d35a29305726e57264eddc5287bb1254a2153d0a91cfec7c5ff27cb"
+      },
+      {
+        "path": "providers/dsh-connect-trae/THIRD_PARTY_NOTICES.md",
+        "sha256": "7c517c389b0963317f5df1a80620e4d928caff3e368b30f74b745f5c40b552c0"
+      },
+      {
+        "path": "providers/dsh-connect-trae/icons/dsh-connect-trae-128.png",
+        "sha256": "0bca7f003f3f091ae0b08032cd300a8709e1e5d09c60b8e7b938cdca190e964e"
+      },
+      {
+        "path": "providers/dsh-connect-trae/icons/dsh-connect-trae-64.png",
+        "sha256": "9e1e88aaaa3a8bdf599d6fe6075df9ef72fc1f4e437cab131f55e15ad89a592c"
+      },
+      {
+        "path": "providers/dsh-connect-trae/lib/client.js",
+        "sha256": "af37902d521f32b4aea6e1cb317f14949cb2857c37397663671e0a13b7f5fe89"
+      },
+      {
+        "path": "providers/dsh-connect-trae/lib/index.d.ts",
+        "sha256": "f18e4402a48289237329b0198cfe4d4ad92bc1efed26e3a12defffe995149448"
+      },
+      {
+        "path": "providers/dsh-connect-trae/lib/index.js",
+        "sha256": "8f378086c6e59fc0a67acc14c0c023d803f68c0bb603bd76e2a2450c65945d0f"
+      },
+      {
+        "path": "providers/dsh-connect-trae/lib/index.sentinel.js",
+        "sha256": "90b7e6ad50517c9a0c0bd00aaf8a410225e4cbd0beb7f274de2b195de2e228ed"
+      },
+      {
+        "path": "providers/dsh-connect-trae/lib/sentinel-bridge.mjs",
+        "sha256": "6db9f1a78aed855a103f0aff748703fd9168180de27a62bc2a441d589bf3f389"
+      },
+      {
+        "path": "providers/dsh-connect-trae/package.json",
+        "sha256": "92bb81ed90aa892bdddbdf5246d5c95b2f6504d1d0e6d1af9c09d22b3edb2312"
+      }
+    ]
+  },
+  {
+    "name": "dsh-notrack",
+    "version": "0.1.0",
+    "license": "MIT",
+    "files": [
+      {
+        "path": "providers/dsh-notrack/lib/client.js",
+        "sha256": "f794907127ea86c54f49ce48a5db1f5ca9d99d9c6fd9b8514552859b63cd792e"
+      },
+      {
+        "path": "providers/dsh-notrack/lib/fetch.js",
+        "sha256": "296e55ba64a203fbbd9f3d862bf5eb40547b8e66ecc3d78bdf92b03b3be58a1c"
+      },
+      {
+        "path": "providers/dsh-notrack/lib/index.js",
+        "sha256": "86fa2e16457a2359700056bb9441279a80e1d5a8e8405feb90315d161876bd59"
+      },
+      {
+        "path": "providers/dsh-notrack/lib/models.js",
+        "sha256": "1ca8cd797bad13970998864b26a4dcbb147d61422f26848774486b600725bb8b"
+      },
+      {
+        "path": "providers/dsh-notrack/lib/relay.js",
+        "sha256": "379f0bfdc8e071208a9c596074ac1081dbca3ea67c5c82049d8f4d5774fb39a9"
+      },
+      {
+        "path": "providers/dsh-notrack/lib/store.js",
+        "sha256": "af1ca8d4e893424458844caaaa83d1dce81813a373941851fc9c4f4b97a00c4d"
+      },
+      {
+        "path": "providers/dsh-notrack/lib/upstream.js",
+        "sha256": "33de34496e888ef6950f2579b0bb84470ae5c1bec5fa388ebbcb12e52ab20081"
+      },
+      {
+        "path": "providers/dsh-notrack/package.json",
+        "sha256": "e96150253b5b4b063fdc8407d9db169023cfce78fcbf5df502307bc2b5760298"
+      }
+    ]
+  },
+  {
+    "name": "dsh-lightvela",
+    "version": "0.2.0",
+    "license": "MIT",
+    "files": [
+      {
+        "path": "providers/dsh-lightvela/lib/client.js",
+        "sha256": "29864dd20988c7a35a50bcd5a3884d5fba5bbbfd5325d7089c1c5de57be68fd9"
+      },
+      {
+        "path": "providers/dsh-lightvela/lib/index.js",
+        "sha256": "8d4b0cc5e737cc5619fd382298566afa4f6989a4c7c39edcfb314747f1f63519"
+      },
+      {
+        "path": "providers/dsh-lightvela/lib/lightvela.js",
+        "sha256": "fa49dd367d8cc88cd172344c7124390f2146087d0506dab42019bbb80b6db912"
+      },
+      {
+        "path": "providers/dsh-lightvela/lib/login.js",
+        "sha256": "bae514b02c0186d54283298eb40bbb428554223a846e13ec124332085785c80f"
+      },
+      {
+        "path": "providers/dsh-lightvela/lib/models.js",
+        "sha256": "69773771cec597386f5ee7dea4479057a65c9222b60d053e92414449986c29b3"
+      },
+      {
+        "path": "providers/dsh-lightvela/lib/relay.js",
+        "sha256": "0bdfca966bb928bcedf31b10adf7540ad6cf3ea8ecfb3842a8153e11804f1b4c"
+      },
+      {
+        "path": "providers/dsh-lightvela/lib/store.js",
+        "sha256": "bdf8cf6baaf1e7a8bcee32a999f2cdbbf158782085915d7a8c5bbd21741dd49c"
+      },
+      {
+        "path": "providers/dsh-lightvela/package.json",
+        "sha256": "6d67f7a30961983a48172a694efccae92eb7c34747b4f302fa5761798828c63b"
+      }
+    ]
+  }
+]
