@@ -8,7 +8,7 @@
     let panelVersion = 0;
     const notify = () => { panelVersion++; for (const listener of listeners) listener(); };
     const subscribe = listener => { listeners.add(listener); return () => listeners.delete(listener); };
-    const providers = [['dsh-connect-workbuddy', 'WorkBuddy'], ['dsh-connect-trae', 'Trae'], ['dsh-notrack', 'NoTrack'], ['dsh-lightvela', 'LightVela']];
+    const providers = [['dsh-connect-workbuddy', 'WorkBuddy'], ['dsh-connect-trae', 'Trae'], ['dsh-notrack', 'NoTrack'], ['dsh-lightvela', 'LightVela'], ['dsh-teleai', 'TeleAI 星辰']];
     function UnifiedPanel(props) {
       const [tab, setTab] = React.useState('pool');
       React.useSyncExternalStore(subscribe, () => panelVersion);

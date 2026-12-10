@@ -13,7 +13,7 @@ declares its own `dsh.bundle` manifest.
 | [`dsh-grok3ai`](packages/dsh-grok3ai) | the public Hugging Face Spaces that grok3ai.org embeds | no |
 | [`dsh-lightvela`](packages/dsh-lightvela) | LightVela (lightvela.com) | your plan's own key, read from your instance |
 | [`dsh-ima`](packages/dsh-ima) | ima.qq.com (Tencent IMA), via WeChat QR sign-in | no |
-| [`dsh-model-pool`](packages/dsh-model-pool) | WorkBuddy, Trae, NoTrack and LightVela in one package, with configurable model pools and cross-platform failover | local gateway key is generated automatically; platform login as applicable |
+| [`dsh-model-pool`](packages/dsh-model-pool) | WorkBuddy, Trae, NoTrack, LightVela and TeleAI in one package, with configurable model pools and cross-platform failover | local gateway key is generated automatically; platform login as applicable |
 
 ## Install / 安装
 
@@ -26,10 +26,10 @@ dsh plugin add dsh-ima
 dsh plugin add "github:cc1104666/dsh-plugins#path:/packages/dsh-model-pool"
 ```
 
-Each package ships a `cordis.patch.yml` and registers a settings panel. The model pool embeds four
+Each package ships a `cordis.patch.yml` and registers a settings panel. The model pool embeds five
 platform adapters and reuses their DSH account data; do not enable duplicate standalone adapters.
 
-每个子包都自带 `cordis.patch.yml` 和设置面板。统一模型池内置四个平台适配器，沿用它们的 DSH
+每个子包都自带 `cordis.patch.yml` 和设置面板。统一模型池内置五个平台适配器，沿用它们的 DSH
 账号数据；请勿同时启用对应的独立插件，以免端口和路由冲突。
 
 ## What these plugins are not / 它们不是什么

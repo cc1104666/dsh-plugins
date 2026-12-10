@@ -1,0 +1,45 @@
+{
+  "name": "dsh-teleai",
+  "version": "0.2.0",
+  "description": "把星辰超级智能体（TeleAgent，agent.teleai.com.cn）接进 DSH 模型选择器：本机反代补两轮嵌套 HMAC 签名后原样透传 OpenAI 兼容接口，支持多账号轮换、模型清单自动同步。",
+  "type": "module",
+  "main": "lib/index.js",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "teleai",
+    "teleagent",
+    "xingchen",
+    "superagent",
+    "provider"
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots"
+      ],
+      "platform": "web"
+    }
+  },
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md"
+  ]
+}

@@ -1,13 +1,13 @@
 {
   "name": "dsh-model-pool",
   "displayName": "统一模型池",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "main": "index.mjs",
-  "description": "统一模型池：WorkBuddy、Trae、NoTrack、LightVela 跨平台故障切换",
+  "description": "统一模型池：WorkBuddy、Trae、NoTrack、LightVela、TeleAI 跨平台故障切换",
   "license": "MIT",
   "author": "cc1104666",
-  "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "model-provider", "model-pool", "failover", "workbuddy", "trae", "notrack", "lightvela"],
+  "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "model-provider", "model-pool", "failover", "workbuddy", "trae", "notrack", "lightvela", "teleai"],
   "engines": { "node": "^22.19.0 || >=24.0.0" },
   "repository": { "type": "git", "url": "git+https://github.com/cc1104666/dsh-plugins.git", "directory": "packages/dsh-model-pool" },
   "homepage": "https://github.com/cc1104666/dsh-plugins/tree/main/packages/dsh-model-pool#readme",
@@ -19,8 +19,9 @@
     "./workbuddy": "./providers/dsh-connect-workbuddy/lib/index.sentinel.js",
     "./trae": "./providers/dsh-connect-trae/lib/index.sentinel.js",
     "./notrack": "./providers/dsh-notrack/lib/index.js",
-    "./lightvela": "./providers/dsh-lightvela/lib/index.js"
+    "./lightvela": "./providers/dsh-lightvela/lib/index.js",
+    "./teleai": "./providers/dsh-teleai/lib/index.js"
   },
-  "files": ["index.mjs", "client.js", "store.mjs", "gateway.mjs", "manager.html", "cordis.patch.yml", "providers", "providers.lock.json", "THIRD_PARTY_NOTICES.md", "LICENSE", "README.md", "install.ps1", "configure-wsl.ps1"],
+  "files": ["index.mjs", "client.js", "store.mjs", "gateway.mjs", "manager.html", "cordis.patch.yml", "providers", "providers.lock.json", "THIRD_PARTY_NOTICES.md", "LICENSE", "README.md", "DAILY-LOGIN.md", "CHANGELOG.md", "install.ps1", "configure-wsl.ps1"],
   "dsh": { "bundle": { "patch": "./cordis.patch.yml" }, "client": { "inject": ["@deepseek-ai/dsh-client-ui-slots", "@deepseek-ai/dsh-client-ui-renderer", "@deepseek-ai/dsh-client-ui-settings", "@deepseek-ai/dsh-client-ui-settings-plugins", "@deepseek-ai/dsh-client-ui-primitives", "@deepseek-ai/dsh-client-locale"], "platform": "web" } }
 }

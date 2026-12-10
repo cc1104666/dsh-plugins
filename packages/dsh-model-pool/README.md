@@ -1,8 +1,8 @@
 # 统一模型池 / dsh-model-pool
 
-一个 DSH 插件，内置 WorkBuddy、Trae、NoTrack、LightVela 的平台实现与账号管理界面。按模型组织平台成员，通过一个 OpenAI Chat Completions 入口调用；当前平台额度、账号或连接不可用时，依次尝试池中下一个平台。
+一个 DSH 插件，内置 WorkBuddy、Trae、NoTrack、LightVela、TeleAI 星辰的平台实现与账号管理界面。按模型组织平台成员，通过一个 OpenAI Chat Completions 入口调用；当前平台额度、账号或连接不可用时，依次尝试池中下一个平台。
 
-The plugin bundles four platform adapters and their account-management interfaces. Configure ordered platform/model members per pool and call them through one local OpenAI-compatible gateway, with failover before response content begins.
+The plugin bundles five platform adapters and their account-management interfaces. Configure ordered platform/model members per pool and call them through one local OpenAI-compatible gateway, with failover before response content begins.
 
 ## 安装
 
@@ -12,9 +12,9 @@ The plugin bundles four platform adapters and their account-management interface
 github:cc1104666/dsh-plugins#path:/packages/dsh-model-pool
 ```
 
-安装后重启 DSH，打开 **设置 → 统一模型池**。不需要另外安装四个平台插件，也不需要执行构建脚本。
+安装后重启 DSH，打开 **设置 → 统一模型池**。不需要另外安装五个平台插件，也不需要执行构建脚本。
 
-已有对应独立插件时，先停用它们，再启用本插件，避免同一平台的端口、路由和模型注册重复。原有账号数据会沿用。Windows 用户也可以在本目录运行 `./install.ps1`：脚本备份桌面 profile、停用四个独立 bundle，并迁移已有 WorkBuddy / Trae 的配置引用；原包文件与账号数据保留。
+已有对应独立插件时，先停用它们，再启用本插件，避免同一平台的端口、路由和模型注册重复。原有账号数据会沿用。Windows 用户也可以在本目录运行 `./install.ps1`：脚本备份桌面 profile、停用五个独立 bundle，并迁移已有 WorkBuddy / Trae / TeleAI 的配置引用；原包文件与账号数据保留。
 
 通过命令行管理 `dsh web` 时，指定你实际使用的 profile：
 
@@ -26,7 +26,7 @@ dsh plugin --profile web add "github:cc1104666/dsh-plugins#path:/packages/dsh-mo
 
 ## 配置与调用
 
-1. 在四个平台页签中登录或检查已有账号。NoTrack 不需要登录。
+1. 在五个平台页签中登录或检查已有账号。NoTrack 不需要登录。
 2. 进入“模型池与统一出口”管理页，目录会自动获取。
 3. 导入目录或新建模型池，从下拉框选择平台模型并调整顺序。
 4. 保存配置，在其他客户端填写统一入口、调用密钥和模型池 ID。
@@ -43,6 +43,14 @@ dsh plugin --profile web add "github:cc1104666/dsh-plugins#path:/packages/dsh-mo
 
 外部 `/v1/models` 只返回已启用、包含启用成员的模型池。首次安装池列表为空，需要导入或新建后保存。完全相同的模型 ID 可以导入同一池；`auto`、NoTrack 和版本不同的模型不会自动当作等价模型。
 
+TeleAI 页签提供扫码/短信登录、手动添加 X-Token、账号启停、模型刷新。自动登录需要本机 Chrome 或 Edge；登录数据沿用 `~/.dsh/plugin-data/dsh-teleai/`。平台签名在本机完成，多账号轮换耗尽后由统一模型池切换平台。TeleAI 的 `chat-pro`、`chat-flagship`、`chat-flash` 是平台路由名，不自动映射成其他品牌模型。0.3.0 升级只新增 TeleAI 平台入口，保留旧池和调用顺序；需选择或导入它的模型并保存后才参与调用。目录来自适配器缓存/兜底清单，不代表账号一定有额度。
+
+## TeleAI 每日自动签到
+
+默认开启：DSH 启动时及运行期间检查北京时间日期，每个启用账号每天最多请求一次 `companyStore/checkTask?type=daily_login`。请求记录落盘，重启、失败或超时不会造成当天重复领取。关闭 DSH 时不执行，下次启动处理当天，不补报历史日期。不会自动运行对话或文件上传任务。
+
+在 `~/.dsh/plugin-data/dsh-teleai/config.json` 设置 `"autoDailyLogin": false` 可关闭。业务响应成功表示平台已接受请求，实际奖励以星辰页面为准。完整说明见 [DAILY-LOGIN.md](DAILY-LOGIN.md)。
+
 ## 切换行为
 
 成员从上到下尝试，平台内部的账号池由内置适配器管理；NoTrack 没有账号池。额度、登录权限或模型不可用冷却 10 分钟；临时限流与网络错误冷却 30 秒。可在管理页清除冷却。
@@ -58,6 +66,7 @@ dsh plugin --profile web add "github:cc1104666/dsh-plugins#path:/packages/dsh-mo
 - 模型池配置：`~/.dsh/plugin-data/dsh-model-pool/config.json`。
 - WorkBuddy / Trae：沿用对应适配器的 DSH 账号文件、账号库与设置。
 - NoTrack / LightVela：`~/.dsh/plugin-data/dsh-notrack/` 与 `~/.dsh/plugin-data/dsh-lightvela/`。
+- TeleAI：`~/.dsh/plugin-data/dsh-teleai/`，包含明文账号令牌及独立登录浏览器数据；请勿分享或提交。
 
 插件读取用户已有登录或由用户在界面中授权登录，向所选平台发送模型请求，消耗该平台自己的额度。LightVela 会读取用户自己云实例中的模型网关密钥。内置适配器可能执行本地客户端检查或登录辅助进程；具体行为见相应源码与第三方说明。
 
@@ -73,7 +82,7 @@ node assemble.mjs
 
 # 语法检查和本地模拟测试；不调用真实付费模型
 npm run check
-node --test embedded.test.mjs gateway.test.mjs
+node --test embedded.test.mjs gateway.test.mjs teleai.test.mjs daily-login.test.mjs
 
 # 打包，不运行安装或构建生命周期脚本
 npm pack --ignore-scripts

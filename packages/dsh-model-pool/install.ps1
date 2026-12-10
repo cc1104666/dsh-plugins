@@ -13,6 +13,7 @@ $patchFile = Join-Path $profilePath 'cordis.patch.yml'
 if (Test-Path -LiteralPath $patchFile) {
     $patchText = Get-Content -LiteralPath $patchFile -Raw -Encoding UTF8
     $nextPatch = $patchText.Replace('name: dsh-connect-workbuddy', 'name: dsh-model-pool/workbuddy').Replace('name: dsh-connect-trae', 'name: dsh-model-pool/trae')
+    $nextPatch = [regex]::Replace($nextPatch, '(?m)^(\s*name:\s*)["'']?dsh-teleai["'']?\s*$', '${1}dsh-model-pool/teleai')
     if ($nextPatch -cne $patchText) {
         Copy-Item -LiteralPath $patchFile -Destination ($patchFile + '.pre-model-pool.' + (Get-Date -Format 'yyyyMMdd-HHmmss') + '.bak')
         if ((Get-Content -LiteralPath $patchFile -Raw -Encoding UTF8) -cne $patchText) { throw 'Profile patch changed concurrently' }
@@ -20,7 +21,7 @@ if (Test-Path -LiteralPath $patchFile) {
         Move-Item -LiteralPath ($patchFile + '.tmp') -Destination $patchFile -Force
     }
 }
-$embedded = @('dsh-connect-workbuddy','dsh-connect-trae','dsh-notrack','dsh-lightvela')
+$embedded = @('dsh-connect-workbuddy','dsh-connect-trae','dsh-notrack','dsh-lightvela','dsh-teleai')
 if ('dsh-model-pool' -notin $manifest.dsh.profile.bundles -or -not $manifest.dependencies.'dsh-model-pool' -or @($manifest.dsh.profile.bundles | Where-Object { $_ -in $embedded }).Count -gt 0 -or @($embedded | Where-Object { $manifest.dependencies.PSObject.Properties.Name -contains $_ }).Count -gt 0) {
     Copy-Item -LiteralPath $manifestFile -Destination ($manifestFile + '.pre-model-pool.' + (Get-Date -Format 'yyyyMMdd-HHmmss') + '.bak')
     if ('dsh-model-pool' -notin $manifest.dsh.profile.bundles) {
@@ -34,4 +35,4 @@ if ('dsh-model-pool' -notin $manifest.dsh.profile.bundles -or -not $manifest.dep
     [IO.File]::WriteAllText($manifestFile + '.tmp', ($manifest | ConvertTo-Json -Depth 100), [Text.UTF8Encoding]::new($false))
     Move-Item -LiteralPath ($manifestFile + '.tmp') -Destination $manifestFile -Force
 }
-Write-Output 'Installed standalone dsh-model-pool with four embedded providers. Restart DSH to activate. Original packages and account data are preserved; separate provider bundles are disabled.'
+Write-Output 'Installed standalone dsh-model-pool with five embedded providers. Restart DSH to activate. Original packages and account data are preserved; separate provider bundles are disabled.'

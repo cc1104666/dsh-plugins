@@ -198,5 +198,56 @@
         "sha256": "6d67f7a30961983a48172a694efccae92eb7c34747b4f302fa5761798828c63b"
       }
     ]
+  },
+  {
+    "name": "dsh-teleai",
+    "version": "0.2.0",
+    "license": "MIT",
+    "files": [
+      {
+        "path": "providers/dsh-teleai/README.md",
+        "sha256": "56d60788c5b06cdd7eaf9bfe874783cf1a3ce7ab09adf8650bacd77dc39cf3c8"
+      },
+      {
+        "path": "providers/dsh-teleai/cordis.patch.yml",
+        "sha256": "92c40f3e7a5c06eaf57e60e6d4b1e7d077ee705f3d1cdefb6d21f5a81ed29c1a"
+      },
+      {
+        "path": "providers/dsh-teleai/lib/client.js",
+        "sha256": "2f8fbb7db90afc9f57680ebca65c2b5433f341fb5ccaa44477a5ff2dc2efaef9"
+      },
+      {
+        "path": "providers/dsh-teleai/lib/daily-login.js",
+        "sha256": "142f36aba12fd2bff816c363cbf7c3a6b9327ce4181c30d24203f27c4391a2b6"
+      },
+      {
+        "path": "providers/dsh-teleai/lib/index.js",
+        "sha256": "4bb9182b3068806fb4c120659e335d4fb53c45cd80dbe15253346837470b873c"
+      },
+      {
+        "path": "providers/dsh-teleai/lib/login.js",
+        "sha256": "8b705fba39b02fa4e22db543982cb4617c5c40d433f3e28d03b2e40b3b9cfae4"
+      },
+      {
+        "path": "providers/dsh-teleai/lib/relay.js",
+        "sha256": "53a6e092254a860edb07409392fb18b60390d85c30856ed18f525059ab0b1826"
+      },
+      {
+        "path": "providers/dsh-teleai/lib/sign.js",
+        "sha256": "38ae29200261514a3513171766304be7dfcf126908a68f0e10f1087842c6c6e1"
+      },
+      {
+        "path": "providers/dsh-teleai/lib/store.js",
+        "sha256": "ba9ad307399f5208bbb5bf931ca28a235f98641d6a18af586999522778650c75"
+      },
+      {
+        "path": "providers/dsh-teleai/lib/upstream.js",
+        "sha256": "a3ec7a27651c675440ab89e6fb4d72212bf472272dbd91560f130ec1214c5ceb"
+      },
+      {
+        "path": "providers/dsh-teleai/package.json",
+        "sha256": "175406fc996d0efa06bf454dab5596cf1c6810dbb60f5b7aa7b76a73041ce4bf"
+      }
+    ]
   }
 ]

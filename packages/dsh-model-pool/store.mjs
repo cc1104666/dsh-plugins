@@ -49,12 +49,29 @@ export function openStore(directory = join(dshHome, 'plugin-data', 'dsh-model-po
         { id: 'trae', name: 'Trae 国内', baseUrl: 'http://127.0.0.1:43810/v1', auth: 'trae', enabled: true },
         { id: 'notrack', name: 'NoTrack', baseUrl: 'http://127.0.0.1:43691/v1', auth: 'none', enabled: true },
         { id: 'lightvela', name: 'LightVela', baseUrl: 'http://127.0.0.1:43720/v1', auth: 'none', enabled: true },
-      ], pools: [],
+        { id: 'teleai', name: 'TeleAI 星辰', baseUrl: 'http://127.0.0.1:43692/v1', auth: 'none', enabled: true },
+      ], pools: [], teleaiSourceAdded: true,
     };
     writeFileSync(file, JSON.stringify(saved, null, 2), { flag: 'wx', mode: 0o600 });
   }
   if (!Number.isInteger(saved.port) || saved.port < 1024 || saved.port > 65535 || typeof saved.apiKey !== 'string' || saved.apiKey.length < 32 || typeof saved.adminKey !== 'string' || saved.adminKey.length < 32) throw new Error('统一出口配置损坏');
   validateConfig(saved);
+  // 只迁移一次：保留现有密钥、池和顺序，用户之后主动移除的平台不再自动加回。
+  if (!saved.teleaiSourceAdded) {
+    const before = readFileSync(file, 'utf8');
+    const next = structuredClone(saved);
+    if (!next.sources.some(source => source.id === 'teleai')) {
+      next.sources.push({ id: 'teleai', name: 'TeleAI 星辰', baseUrl: 'http://127.0.0.1:43692/v1', auth: 'none', enabled: true });
+    }
+    next.teleaiSourceAdded = true;
+    validateConfig(next);
+    writeFileSync(join(directory, `config.pre-teleai.${randomBytes(8).toString('hex')}.bak`), before, { flag: 'wx', mode: 0o600 });
+    const temp = join(directory, `config.${randomBytes(8).toString('hex')}.tmp`);
+    writeFileSync(temp, JSON.stringify(next, null, 2), { mode: 0o600 });
+    if (readFileSync(file, 'utf8') !== before) throw new Error('配置迁移期间被其他进程修改，请重试');
+    renameSync(temp, file);
+    saved = next;
+  }
   const revision = () => createHash('sha256').update(JSON.stringify(saved)).digest('hex');
   return {
     file,

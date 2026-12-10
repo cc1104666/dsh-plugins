@@ -14,5 +14,10 @@
         apiBase: 'https://api.lightvela.com'
         siteBase: 'https://lightvela.com'
         loginUrl: 'https://lightvela.com/auth/sign-in'
+    - id: teleai
+      name: dsh-model-pool/teleai
+      config:
+        siteBase: 'https://agent.teleai.com.cn'
+        chatPath: '/superCowork/sapi/api/v1/chat/completions'
     - id: dsh-model-pool
       name: dsh-model-pool
